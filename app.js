@@ -13,7 +13,7 @@ en: {title:'Password strength checker',label:'Type a password to test',show:'Sho
  leakBtn:'Check for leaks',checking:'Checking…',leaked:n=>`Found in known leaks ${n} times. Don’t use this password.`,
  clean:'Not found in known leaks. That alone doesn’t make it strong.',leakErr:'Couldn’t check. Look at your connection and try again.',
  genTitle:'Get a strong password',length:'Length:',copy:'Copy',copied:'Copied',copyErr:'Couldn’t copy. Select the text instead.',again:'New one',use:'Test it',
- tipsTitle:'Your password, made stronger',tipsFound:w=>`Your words: ${w}`,tipsNote:'Small changes to your own password. The new part is random, and that is what protects you, so don’t replace it with your own word. Choose Strong for important accounts.',scene:t=>`What changed: ${t}`,newTips:'Other ideas',tipTime:t=>`Well-protected site: ${t}`,personal:'It contains what looks like a name or word',f_mix:'Keep your password, but add small random changes, like the suggestions below.',
+ tipsTitle:'Your password, made stronger',tipsFound:w=>`Your words: ${w}`,tipsNote:'Small changes to your own password. The new part is random, and that is what protects you, so don’t replace it with your own word. Choose Strong for important accounts.',newTips:'Other ideas',tipTime:t=>`Well-protected site: ${t}`,personal:'It contains what looks like a name or word',f_mix:'Keep your password, but add small random changes, like the suggestions below.',
  common:'It contains a very common password',word:'It contains a common word',name:'It contains a name',local:'It contains a well-known local word',
  spatial:'It follows a keyboard pattern, like qwerty',repeat:'It repeats characters or groups',sequence:'It has a simple sequence, like abc or 123',
  date:'It contains a date or year',l33t:'Swaps like @ for a are easy to guess',reversed:'Writing a word backwards barely helps',short:'It is too short',
@@ -31,7 +31,7 @@ uz: {title:'Parol mustahkamligini tekshirish',label:'Tekshirish uchun parol yozi
  leakBtn:'Bazadan tekshirish',checking:'Tekshirilmoqda…',leaked:n=>`Sizib chiqqan bazalarda ${n} marta topildi. Bu parolni ishlatmang.`,
  clean:'Ma’lum bazalarda topilmadi. Lekin bu parol kuchli degani emas.',leakErr:'Tekshirib bo‘lmadi. Internetni tekshirib, qayta urinib ko‘ring.',
  genTitle:'Kuchli parol olish',length:'Uzunligi:',copy:'Nusxalash',copied:'Nusxalandi',copyErr:'Nusxalab bo‘lmadi. Matnni qo‘lda belgilang.',again:'Yangisi',use:'Tekshirish',
- tipsTitle:'Parolingizning kuchliroq varianti',tipsFound:w=>`Sizning so‘zlaringiz: ${w}`,tipsNote:'Parolingizga kichik o‘zgarishlar kiritildi. Yangi qismi tasodifiy va sizni aynan shu himoya qiladi, shuning uchun uni o‘z so‘zingizga almashtirmang. Muhim akkauntlar uchun “Kuchli” variantini tanlang.',scene:t=>`Nima o‘zgardi: ${t}`,newTips:'Boshqa variantlar',tipTime:t=>`Yaxshi himoyalangan sayt: ${t}`,personal:'Ism yoki so‘zga o‘xshash qism bor',f_mix:'Parolingizni qoldiring, lekin quyidagi tavsiyalardagidek kichik tasodifiy o‘zgarishlar kiriting.',
+ tipsTitle:'Parolingizning kuchliroq varianti',tipsFound:w=>`Sizning so‘zlaringiz: ${w}`,tipsNote:'Parolingizga kichik o‘zgarishlar kiritildi. Yangi qismi tasodifiy va sizni aynan shu himoya qiladi, shuning uchun uni o‘z so‘zingizga almashtirmang. Muhim akkauntlar uchun “Kuchli” variantini tanlang.',newTips:'Boshqa variantlar',tipTime:t=>`Yaxshi himoyalangan sayt: ${t}`,personal:'Ism yoki so‘zga o‘xshash qism bor',f_mix:'Parolingizni qoldiring, lekin quyidagi tavsiyalardagidek kichik tasodifiy o‘zgarishlar kiriting.',
  common:'Juda ko‘p ishlatiladigan parol bor',word:'Oddiy so‘z bor',name:'Ism bor',local:'Hammaga tanish mahalliy so‘z bor',
  spatial:'Klaviaturadagi ketma-ketlik bor, masalan qwerty',repeat:'Belgilar yoki guruhlar takrorlangan',sequence:'Oddiy ketma-ketlik bor, masalan abc yoki 123',
  date:'Sana yoki yil bor',l33t:'a o‘rniga @ kabi almashtirishlarni topish oson',reversed:'So‘zni teskari yozish deyarli yordam bermaydi',short:'Juda qisqa',
@@ -49,7 +49,7 @@ ru: {title:'Проверка надёжности пароля',label:'Введ�
  leakBtn:'Проверить утечки',checking:'Проверяем…',leaked:n=>`Найден в известных утечках. Количество: ${n}. Не используйте этот пароль.`,
  clean:'В известных утечках не найден. Но это ещё не значит, что он надёжный.',leakErr:'Не удалось проверить. Проверьте интернет и попробуйте снова.',
  genTitle:'Получить надёжный пароль',length:'Длина:',copy:'Копировать',copied:'Скопировано',copyErr:'Не удалось скопировать. Выделите текст вручную.',again:'Новый',use:'Проверить',
- tipsTitle:'Ваш пароль, но надёжнее',tipsFound:w=>`Ваши слова: ${w}`,tipsNote:'Небольшие изменения вашего пароля. Новая часть случайная, именно она вас защищает, поэтому не меняйте её на своё слово. Для важных аккаунтов выбирайте «Надёжный».',scene:t=>`Что изменилось: ${t}`,newTips:'Другие варианты',tipTime:t=>`Хорошо защищённый сайт: ${t}`,personal:'Содержит что-то похожее на имя или слово',f_mix:'Оставьте свой пароль, но добавьте небольшие случайные изменения, как в вариантах ниже.',
+ tipsTitle:'Ваш пароль, но надёжнее',tipsFound:w=>`Ваши слова: ${w}`,tipsNote:'Небольшие изменения вашего пароля. Новая часть случайная, именно она вас защищает, поэтому не меняйте её на своё слово. Для важных аккаунтов выбирайте «Надёжный».',newTips:'Другие варианты',tipTime:t=>`Хорошо защищённый сайт: ${t}`,personal:'Содержит что-то похожее на имя или слово',f_mix:'Оставьте свой пароль, но добавьте небольшие случайные изменения, как в вариантах ниже.',
  common:'Содержит очень распространённый пароль',word:'Содержит обычное слово',name:'Содержит имя',local:'Содержит известное местное слово',
  spatial:'Содержит ряд клавиш, например qwerty',repeat:'Повторяются символы или группы',sequence:'Содержит простую последовательность, например abc или 123',
  date:'Содержит дату или год',l33t:'Замены вроде @ вместо a легко угадать',reversed:'Слово задом наперёд почти не помогает',short:'Слишком короткий',
@@ -227,20 +227,17 @@ const syllable = () => { let x; do x = pick(FIRST) + pick(VOWELS) + pick(LAST); 
 const number = () => pick('123456789') + pick('0123456789');
 // "@Mabdumalikov2008" -> "@Mbdumalikov_2008!Tokmir": one letter out, a symbol in, a short made-up word.
 function tweak(own, prefix, syllables, digits) {
-  const words = [...own], a = pick(SYMBOLS), b = pick(SYMBOLS), notes = [];
+  const words = [...own], a = pick(SYMBOLS), b = pick(SYMBOLS);
   const long = words.reduce((best, w, i) => /^\D/.test(w) && w.length > 5 && (best < 0 || w.length > words[best].length) ? i : best, -1);
   if (long >= 0) {
     const w = words[long], at = 1 + pick(Array.from({length: w.length - 2}, (_, i) => i));
     words[long] = w.slice(0, at) + w.slice(at + 1);
-    notes.push(`${w} → ${words[long]}`);
   }
   let made = '';
   do made = Array.from({length: syllables}, syllable).join(''); while (RUDE.test(made));
   made = made.charAt(0).toUpperCase() + made.slice(1) + (digits ? number() : '');
   const end = words.length > 1 ? '' : a;
-  if (!end) notes.push(a);
-  notes.push(b + made + end);
-  return {pw: prefix + words.join(a) + b + made + end, scene: notes.join('  ·  ')};
+  return {pw: prefix + words.join(a) + b + made + end};
 }
 function suggest(words, prefix) {
   const own = words.map(w => latin(w).replace(/[-\/]/g, '.')), list = [];
@@ -262,13 +259,12 @@ function renderTips() {
   $('tipsBox').hidden = !tips;
   if (!tips) return;
   $('tipsFound').textContent = L().tipsFound(tips.words.join(', '));
-  $('tips').replaceChildren(...tips.list.map(({pw, want, g, scene}) => {
+  $('tips').replaceChildren(...tips.list.map(({pw, want, g}) => {
     const li = document.createElement('li'), el = (tag, text, cls) => { const e = document.createElement(tag); e.textContent = text; if (cls) e.className = cls; li.append(e); return e; };
     li.dataset.level = want;
     el('b', L().levels[want]);
     el('small', L().tipTime(time(g / 1e4)));
     el('code', '').append(...pw.split(/(?=[^\p{L}\d])/u).flatMap(x => [document.createElement('wbr'), x])); // may wrap before a symbol
-    el('p', L().scene(scene));
     const copy = el('button', L().copy, 'main'); copy.addEventListener('click', () => copyText(copy, pw));
     el('button', L().use).addEventListener('click', () => test(pw));
     return li;
@@ -355,7 +351,7 @@ tg?.ready?.(); tg?.expand?.();
 
 // Telegram keeps old copies of pages. If a newer version is out, load it once.
 // To release an update, raise VERSION here, in version.txt and in index.html.
-const VERSION = '6';
+const VERSION = '7';
 fetch('version.txt', {cache: 'no-store'}).then(r => r.ok ? r.text() : VERSION).then(t => {
   const v = t.trim(), url = new URL(location.href);
   if (!/^\d+$/.test(v) || +v <= +VERSION || url.searchParams.get('v') === v || $('pw').value) return;

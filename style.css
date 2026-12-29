@@ -44,6 +44,5 @@ input[type=range]{width:100%;height:44px;accent-color:var(--ok)}
 #tips b{font-size:18px;flex:1 0 auto;color:var(--ok)}#tips [data-level="2"] b{color:var(--mid)}
 #tips small{font-size:14px;color:var(--soft)}
 #tips code{flex:0 0 100%;font:600 18px/1.4 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
-#tips p{flex:0 0 100%;margin:0;font-size:15px}
 #moreTips{margin:12px 0 4px}
 #blocks.small{gap:3px}#blocks.small i{width:19px;height:28px;font-size:14px;line-height:28px;border-radius:4px}
