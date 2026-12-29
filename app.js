@@ -1,6 +1,6 @@
 'use strict';
-// Everything runs on this device. The only network request is the optional leak
-// check, which sends the first 5 characters of the password's SHA-1 hash.
+// The strength check runs on this device. Two requests leave it: the leak check, which sends
+// the first 5 characters of the password's SHA-1 hash, and a version check without any data.
 const T = {
 en: {title:'Password strength checker',label:'Type a password to test',show:'Show',hide:'Hide',
  private:'Checked on your phone. Your password is never sent or saved.',
@@ -9,8 +9,8 @@ en: {title:'Password strength checker',label:'Type a password to test',show:'Sho
  headline:t=>`If a well-protected site is hacked, it could be cracked in: ${t}.`,
  why:'What makes it weak',fix:'How to make it stronger',keep:'Keep it safe',times:'Time to crack it',
  slow:'Guessing on a login page',mid:'Stolen from a site with good protection',fast:'Stolen from a site with weak protection',
- leakTitle:'Has it been leaked?',leakInfo:'Search the Have I Been Pwned database. Only 5 characters of a scrambled code (hash) are sent, never the password.',
- leakBtn:'Check for leaks',checking:'Checking…',leaked:n=>`Found in known leaks ${n} times. Don’t use this password.`,
+ leakTitle:'Has it been leaked?',leakInfo:'Checked in the Have I Been Pwned database. Only 5 characters of a scrambled code (hash) are sent, never the password.',
+ leakBtn:'Try again',checking:'Checking…',leaked:n=>`Found in known leaks ${n} times. Don’t use this password.`,
  clean:'Not found in known leaks. That alone doesn’t make it strong.',leakErr:'Couldn’t check. Look at your connection and try again.',
  genTitle:'Get a strong password',length:'Length:',copy:'Copy',copied:'Copied',copyErr:'Couldn’t copy. Select the text instead.',again:'New one',use:'Test it',
  tipsTitle:'Your password, made stronger',tipsFound:w=>`Your words: ${w}`,tipsNote:'Small changes to your own password. The new part is random, and that is what protects you, so don’t replace it with your own word. Choose Strong for important accounts.',newTips:'Other ideas',tipTime:t=>`Well-protected site: ${t}`,personal:'It contains what looks like a name or word',f_mix:'Keep your password, but add small random changes, like the suggestions below.',
@@ -27,8 +27,8 @@ uz: {title:'Parol mustahkamligini tekshirish',label:'Tekshirish uchun parol yozi
  headline:t=>`Yaxshi himoyalangan sayt buzilsa, parolni topish uchun ketadigan vaqt: ${t}.`,
  why:'Nimasi zaif',fix:'Qanday kuchaytirish mumkin',keep:'Parolni asrang',times:'Buzish uchun ketadigan vaqt',
  slow:'Kirish sahifasida taxmin qilish',mid:'Yaxshi himoyalangan saytdan o‘g‘irlansa',fast:'Yomon himoyalangan saytdan o‘g‘irlansa',
- leakTitle:'Parol sizib chiqqanmi?',leakInfo:'Have I Been Pwned bazasidan qidiriladi. Parolning o‘zi emas, faqat shifrlangan kodining (xesh) 5 ta belgisi yuboriladi.',
- leakBtn:'Bazadan tekshirish',checking:'Tekshirilmoqda…',leaked:n=>`Sizib chiqqan bazalarda ${n} marta topildi. Bu parolni ishlatmang.`,
+ leakTitle:'Parol sizib chiqqanmi?',leakInfo:'Have I Been Pwned bazasidan avtomatik tekshiriladi. Parolning o‘zi emas, faqat shifrlangan kodining (xesh) 5 ta belgisi yuboriladi.',
+ leakBtn:'Qayta urinish',checking:'Tekshirilmoqda…',leaked:n=>`Sizib chiqqan bazalarda ${n} marta topildi. Bu parolni ishlatmang.`,
  clean:'Ma’lum bazalarda topilmadi. Lekin bu parol kuchli degani emas.',leakErr:'Tekshirib bo‘lmadi. Internetni tekshirib, qayta urinib ko‘ring.',
  genTitle:'Kuchli parol olish',length:'Uzunligi:',copy:'Nusxalash',copied:'Nusxalandi',copyErr:'Nusxalab bo‘lmadi. Matnni qo‘lda belgilang.',again:'Yangisi',use:'Tekshirish',
  tipsTitle:'Parolingizning kuchliroq varianti',tipsFound:w=>`Sizning so‘zlaringiz: ${w}`,tipsNote:'Parolingizga kichik o‘zgarishlar kiritildi. Yangi qismi tasodifiy va sizni aynan shu himoya qiladi, shuning uchun uni o‘z so‘zingizga almashtirmang. Muhim akkauntlar uchun “Kuchli” variantini tanlang.',newTips:'Boshqa variantlar',tipTime:t=>`Yaxshi himoyalangan sayt: ${t}`,personal:'Ism yoki so‘zga o‘xshash qism bor',f_mix:'Parolingizni qoldiring, lekin quyidagi tavsiyalardagidek kichik tasodifiy o‘zgarishlar kiriting.',
@@ -45,8 +45,8 @@ ru: {title:'Проверка надёжности пароля',label:'Введ�
  headline:t=>`Если взломают хорошо защищённый сайт, время подбора пароля: ${t}.`,
  why:'Почему он слабый',fix:'Как его усилить',keep:'Как его сберечь',times:'Время взлома',
  slow:'Подбор на странице входа',mid:'Украден с хорошо защищённого сайта',fast:'Украден с плохо защищённого сайта',
- leakTitle:'Был ли он в утечках?',leakInfo:'Поиск по базе Have I Been Pwned. Отправляются только 5 символов зашифрованного кода (хеша), но не сам пароль.',
- leakBtn:'Проверить утечки',checking:'Проверяем…',leaked:n=>`Найден в известных утечках. Количество: ${n}. Не используйте этот пароль.`,
+ leakTitle:'Был ли он в утечках?',leakInfo:'Автоматическая проверка по базе Have I Been Pwned. Отправляются только 5 символов зашифрованного кода (хеша), но не сам пароль.',
+ leakBtn:'Повторить',checking:'Проверяем…',leaked:n=>`Найден в известных утечках. Количество: ${n}. Не используйте этот пароль.`,
  clean:'В известных утечках не найден. Но это ещё не значит, что он надёжный.',leakErr:'Не удалось проверить. Проверьте интернет и попробуйте снова.',
  genTitle:'Получить надёжный пароль',length:'Длина:',copy:'Копировать',copied:'Скопировано',copyErr:'Не удалось скопировать. Выделите текст вручную.',again:'Новый',use:'Проверить',
  tipsTitle:'Ваш пароль, но надёжнее',tipsFound:w=>`Ваши слова: ${w}`,tipsNote:'Небольшие изменения вашего пароля. Новая часть случайная, именно она вас защищает, поэтому не меняйте её на своё слово. Для важных аккаунтов выбирайте «Надёжный».',newTips:'Другие варианты',tipTime:t=>`Хорошо защищённый сайт: ${t}`,personal:'Содержит что-то похожее на имя или слово',f_mix:'Оставьте свой пароль, но добавьте небольшие случайные изменения, как в вариантах ниже.',
@@ -64,7 +64,7 @@ const LOCAL = ('toshkent tashkent samarqand samarkand buxoro bukhara andijon and
  'пароль привет йцукен йцукенгшщзхъ фывапролджэ ячсмитьбю любовь солнышко ташкент узбекистан россия москва наташа марина андрей максим салом').split(' ');
 
 const $ = id => document.getElementById(id), tg = window.Telegram?.WebApp;
-let lang, shown = false, tips = null, tipTimer, leakState = null, run = 0;
+let lang, shown = false, tips = null, tipTimer, leakTimer, leakState = null, run = 0;
 
 const L = () => T[lang];
 const plural = (n, f) => lang === 'uz' ? f[0] : lang === 'en' ? f[n === 1 ? 0 : 1] :
@@ -197,7 +197,7 @@ function render() {
   const o = $('leakOut');
   o.className = leakState?.n ? 'bad' : '';
   o.textContent = !leakState ? '' : leakState.n === undefined ? L()[leakState.k] : leakState.n ? L().leaked(leakState.n.toLocaleString(lang === 'en' ? 'en' : 'ru')) : L().clean;
-  $('leak').disabled = leakState?.k === 'checking';
+  $('leak').hidden = leakState?.k !== 'leakErr';
 }
 
 // Words the person clearly wants to keep: names, places, other words, years, dates.
@@ -281,6 +281,11 @@ function planTips() {
   }, 450);
 }
 
+// Runs by itself once typing pauses, so half-typed passwords aren't looked up on every key.
+function planLeak() {
+  clearTimeout(leakTimer);
+  if ($('pw').value) { leakState = {k: 'checking'}; leakTimer = setTimeout(leak, 900); }
+}
 async function leak() {
   const id = ++run, pw = $('pw').value;
   leakState = {k: 'checking'}; render();
@@ -322,7 +327,7 @@ function theme() {
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';
   try { tg?.setHeaderColor?.(dark ? '#06222e' : '#dff1f7'); tg?.setBackgroundColor?.(dark ? '#06222e' : '#dff1f7'); } catch {}
 }
-const changed = () => { run++; leakState = null; render(); };
+const changed = () => { run++; leakState = null; planLeak(); render(); };
 // Testing a suggestion keeps the list on screen, so all three can be compared.
 function test(pw) { clearTimeout(tipTimer); $('pw').value = pw; shown = true; changed(); scrollTo(0, 0); }
 async function copyText(button, text) {
@@ -357,7 +362,7 @@ tg?.ready?.(); tg?.expand?.();
 
 // Telegram keeps old copies of pages. If a newer version is out, load it once.
 // To release an update, raise VERSION here, in version.txt and in index.html.
-const VERSION = '8';
+const VERSION = '9';
 fetch('version.txt', {cache: 'no-store'}).then(r => r.ok ? r.text() : VERSION).then(t => {
   const v = t.trim(), url = new URL(location.href);
   if (!/^\d+$/.test(v) || +v <= +VERSION || url.searchParams.get('v') === v || $('pw').value) return;

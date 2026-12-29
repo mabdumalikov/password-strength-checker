@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <title>Password strength checker</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 <main>
@@ -39,7 +39,7 @@
   <section>
     <h2 data-t="leakTitle"></h2>
     <p data-t="leakInfo"></p>
-    <button id="leak" class="main" data-t="leakBtn"></button>
+    <button id="leak" class="main" hidden data-t="leakBtn"></button>
     <p id="leakOut" aria-live="polite"></p>
   </section>
   <section id="tipsBox" hidden><h2 data-t="tipsTitle"></h2><p id="tipsFound"></p><ol id="tips"></ol><button id="moreTips" data-t="newTips"></button><p class="note" data-t="tipsNote"></p></section>
@@ -55,6 +55,6 @@
 </main>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="zxcvbn.js"></script>
-<script src="app.js?v=8"></script>
+<script src="app.js?v=9"></script>
 </body>
 </html>
