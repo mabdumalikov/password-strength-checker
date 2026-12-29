@@ -1,5 +1,5 @@
-:root{--bg:#dff1f7;--ink:#06222e;--soft:#3b5966;--panel:#fff;--line:#a9cbd7;--bad:#d9126a;--ok:#0b7285;--onbad:#fff}
-[data-theme=dark]{--bg:#06222e;--ink:#e6f5fa;--soft:#a3c3cf;--panel:#0d3140;--line:#2b5667;--bad:#ff5c9d;--ok:#5cc8dd;--onbad:#06222e}
+:root{--mid:#8a5a00;--bg:#dff1f7;--ink:#06222e;--soft:#3b5966;--panel:#fff;--line:#a9cbd7;--bad:#d9126a;--ok:#0b7285;--onbad:#fff}
+[data-theme=dark]{--mid:#f2b84b;--bg:#06222e;--ink:#e6f5fa;--soft:#a3c3cf;--panel:#0d3140;--line:#2b5667;--bad:#ff5c9d;--ok:#5cc8dd;--onbad:#06222e}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-wrap:anywhere}
@@ -27,6 +27,7 @@ label{display:block;font-weight:600;margin-bottom:6px}
 .k{width:14px;height:14px;border-radius:4px;background:var(--ok)}.k.bad{background:var(--bad)}.k.ok{margin-left:10px}
 #verdict{font-size:36px;font-weight:700;line-height:1.1;letter-spacing:-.02em;margin:18px 0 4px;color:var(--ok)}
 [data-score="0"] #verdict,[data-score="1"] #verdict,[data-score="2"] #verdict{color:var(--bad)}
+[data-score="2"] #verdict{color:var(--mid)}
 [data-score=none] #verdict{color:var(--ink);font-size:22px}
 #headline{margin:0}
 #details section{border-top:1.5px solid var(--line);padding:18px 0}
@@ -38,3 +39,8 @@ dt{color:var(--soft)}dd{margin:0;font-weight:700;text-align:right;max-width:44vw
 output{display:block;font:600 20px/1.4 ui-monospace,Menlo,Consolas,monospace;word-break:break-all;margin:4px 0 14px;min-height:28px}
 input[type=range]{width:100%;height:44px;accent-color:var(--ok)}
 .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+#tips{list-style:none;padding:0;display:grid;gap:10px}
+#tips li{margin:0;background:var(--panel);border-radius:14px;padding:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
+#tips b{font-size:18px;flex:1 0 auto;color:var(--ok)}#tips [data-level="2"] b{color:var(--mid)}
+#tips small{font-size:14px;color:var(--soft)}
+#tips code{flex:0 0 100%;font:600 18px/1.4 ui-monospace,Menlo,Consolas,monospace;word-break:break-all}
