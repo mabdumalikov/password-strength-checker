@@ -1,7 +1,10 @@
 // Telegram bot for the password checker. Runs on Cloudflare Workers (free plan).
 // It asks for a language, then sends a button that opens the app in that language.
 // Needs one secret: BOT_TOKEN. After deploying, open /setup once to connect the bot.
-// Nothing people write is stored or logged.
+// Nothing people write is stored or logged. For user counts it keeps a scrambled ID,
+// the language, and the first and last day of use: no names, usernames or messages.
+// Fingerprint of a one-time code. Whoever opens t.me/<bot>?start=<code> first becomes the owner.
+const CLAIM = '3563ad5e93569d1f0f252e58b81f94f30872fe9ae1a0dcda2ae490d29a477838';
 const APP = 'https://mabdumalikov.github.io/password-strength-checker/';
 const CHOOSE = '🌐 Choose your language\nTilni tanlang\nВыберите язык';
 const NAMES = {uz: '🇺🇿 O‘zbekcha', ru: '🇷🇺 Русский', en: '🇬🇧 English'};
@@ -22,9 +25,31 @@ async function api(env, method, body) {
   const r = await fetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/${method}`, {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify(body)});
   return r.json();
 }
-async function secret(env) { // proves that a request really comes from Telegram
-  const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`webhook:${env.BOT_TOKEN}`));
+async function sha(text) {
+  const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
   return [...new Uint8Array(h)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+const secret = env => sha(`webhook:${env.BOT_TOKEN}`); // proves that a request really comes from Telegram
+// Can't be turned back into a Telegram account without the bot's token.
+const scramble = (env, id) => sha(`user:${env.BOT_TOKEN}:${id}`);
+
+const day = (ago = 0) => new Date(Date.now() + 5 * 36e5 - ago * 864e5).toISOString().slice(0, 10); // Tashkent date
+async function count(env, id, lang) {
+  try {
+    await env.DB.prepare('INSERT INTO users (id, lang, first, last) VALUES (?1, ?2, ?3, ?3) ON CONFLICT (id) DO UPDATE SET last = ?3, lang = COALESCE(?2, lang)')
+      .bind(await scramble(env, id), lang, day()).run();
+  } catch {} // counting must never stop the bot from replying
+}
+async function isOwner(env, id, code) {
+  const me = await scramble(env, id);
+  if (code && await sha(code) === CLAIM) await env.DB.prepare("INSERT OR IGNORE INTO settings (k, v) VALUES ('owner', ?1)").bind(me).run();
+  return (await env.DB.prepare("SELECT v FROM settings WHERE k = 'owner'").first())?.v === me;
+}
+async function stats(env) {
+  const q = await env.DB.prepare('SELECT COUNT(*) total, SUM(first = ?1) fresh, SUM(first >= ?2) week, SUM(last = ?1) active, SUM(last >= ?2) activeWeek, SUM(lang = \'uz\') uz, SUM(lang = \'ru\') ru, SUM(lang = \'en\') en FROM users')
+    .bind(day(), day(6)).first();
+  const n = k => q[k] || 0;
+  return `📊 Password checker\n\n👥 Total users: ${n('total')}\n🆕 New today: ${n('fresh')} · last 7 days: ${n('week')}\n🔥 Active today: ${n('active')} · last 7 days: ${n('activeWeek')}\n🌐 Uzbek ${n('uz')} · Russian ${n('ru')} · English ${n('en')}`;
 }
 // The chosen language lives in the person's own menu button, so no database is needed.
 async function savedLang(env, chat_id) {
@@ -35,9 +60,11 @@ async function savedLang(env, chat_id) {
 
 async function onMessage(env, m) {
   if (m.chat.type !== 'private') return;
-  const chat_id = m.chat.id, command = (m.text || '').match(/^\/(start|language)\b/)?.[1];
+  const chat_id = m.chat.id, [, command, claim] = (m.text || '').match(/^\/(start|language|stats)\b ?(\w*)/) || [];
+  if ((command === 'stats' || claim) && await isOwner(env, chat_id, claim).catch(() => false)) return api(env, 'sendMessage', {chat_id, text: await stats(env)});
   const lang = command === 'language' ? null : await savedLang(env, chat_id);
-  if (command) {
+  await count(env, chat_id, lang);
+  if (command === 'start' || command === 'language') {
     return api(env, 'sendMessage', lang ? {chat_id, text: T[lang].hello, reply_markup: openKeys(lang)} : {chat_id, text: CHOOSE, reply_markup: chooseKeys});
   }
   if (!m.text) return;
@@ -50,6 +77,7 @@ async function onButton(env, q) {
   const chat_id = q.message?.chat.id, message_id = q.message?.message_id, code = q.data?.match(/^lang:(en|uz|ru)$/)?.[1];
   const jobs = [api(env, 'answerCallbackQuery', {callback_query_id: q.id})];
   if (chat_id && code) {
+    jobs.push(count(env, chat_id, code));
     jobs.push(api(env, 'editMessageText', {chat_id, message_id, text: T[code].hello, reply_markup: openKeys(code)}));
     jobs.push(api(env, 'setChatMenuButton', {chat_id, menu_button: {type: 'web_app', text: T[code].open, web_app: link(code)}}));
   } else if (chat_id && q.data === 'choose') {
@@ -62,7 +90,8 @@ async function setup(env, origin) {
   if (!env.BOT_TOKEN) return 'BOT_TOKEN is missing. Add it as a secret in Cloudflare first.';
   const me = await api(env, 'getMe', {});
   if (!me.ok) return 'Telegram did not accept BOT_TOKEN. Check that it was pasted in full.';
-  const done = [await api(env, 'setWebhook', {url: `${origin}/webhook`, secret_token: await secret(env), allowed_updates: ['message', 'callback_query'], drop_pending_updates: true})];
+  await env.DB.batch(['CREATE TABLE IF NOT EXISTS users (id TEXT PRIMARY KEY, lang TEXT, first TEXT, last TEXT)', 'CREATE TABLE IF NOT EXISTS settings (k TEXT PRIMARY KEY, v TEXT)'].map(x => env.DB.prepare(x)));
+  const done = [await api(env, 'setWebhook', {url: `${origin}/webhook`, secret_token: await secret(env), allowed_updates: ['message', 'callback_query'], drop_pending_updates: false})];
   // Each person sees the description in their own Telegram language; English is the default.
   for (const [code, t] of Object.entries(T)) {
     const language_code = code === 'en' ? '' : code;

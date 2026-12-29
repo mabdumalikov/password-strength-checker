@@ -4,3 +4,8 @@ compatibility_date = "2026-12-01"
 
 [observability]
 enabled = false
+
+[[d1_databases]]
+binding = "DB"
+database_name = "password-checker-stats"
+database_id = "a1239f8e-0f3d-4f21-8680-77623a765482"

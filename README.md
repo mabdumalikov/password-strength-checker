@@ -13,3 +13,5 @@ Strength estimates come from [zxcvbn](https://github.com/dropbox/zxcvbn) (MIT, l
 ## The bot
 
 `bot/worker.js` answers `/start` on Cloudflare Workers' free plan. It asks for a language, then sends a button that opens the app. It deletes any other text sent in the chat, in case it is a password. Set the `BOT_TOKEN` secret, deploy, then open `/setup` once.
+
+The owner can send `/stats` to see user counts. For that, a D1 database bound as `DB` keeps a scrambled ID, the language, and the first and last day of use. Names, usernames and messages are never stored.
