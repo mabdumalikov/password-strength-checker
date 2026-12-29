@@ -73,6 +73,6 @@ It has no framework and no build step, and runs entirely on free plans.
 
 ## Credits
 
-Idea, product decisions and testing by [Mustafo Abdumalikov](https://mabdumalikov.github.io). The code was written with [Claude](https://claude.ai). Strength estimates build on zxcvbn by Dropbox ([license](licenses/zxcvbn.txt)).
+Idea, product decisions and testing by [Mustafo Abdumalikov](https://mustafo.pages.dev). The code was written with [Claude](https://claude.ai). Strength estimates build on zxcvbn by Dropbox ([license](licenses/zxcvbn.txt)).
 
 Released under the [MIT License](LICENSE).
