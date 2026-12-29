@@ -344,6 +344,12 @@ document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click'
 theme(); tg?.onEvent?.('themeChanged', theme);
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change', theme);
 let saved; try { saved = localStorage.getItem('lang'); } catch {}
+// The bot opens the app with ?lang=. A new choice there wins; otherwise keep the one made in the app.
+const chosen = new URLSearchParams(location.search).get('lang');
+if (T[chosen]) try {
+  if (localStorage.getItem('botLang') !== chosen) saved = chosen;
+  localStorage.setItem('botLang', chosen);
+} catch { saved = chosen; }
 const guess = (tg?.initDataUnsafe?.user?.language_code || navigator.language || 'en').slice(0, 2);
 generate();
 setLang(T[saved] ? saved : T[guess] ? guess : 'en');
@@ -351,7 +357,7 @@ tg?.ready?.(); tg?.expand?.();
 
 // Telegram keeps old copies of pages. If a newer version is out, load it once.
 // To release an update, raise VERSION here, in version.txt and in index.html.
-const VERSION = '7';
+const VERSION = '8';
 fetch('version.txt', {cache: 'no-store'}).then(r => r.ok ? r.text() : VERSION).then(t => {
   const v = t.trim(), url = new URL(location.href);
   if (!/^\d+$/.test(v) || +v <= +VERSION || url.searchParams.get('v') === v || $('pw').value) return;

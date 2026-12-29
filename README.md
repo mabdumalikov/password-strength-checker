@@ -9,3 +9,7 @@ A Telegram Mini App in English, Uzbek and Russian. It scores a password, explain
 - The page's security policy blocks scripts from making requests to any address other than that one and the app's own site, which it asks for its latest version number.
 
 Strength estimates come from [zxcvbn](https://github.com/dropbox/zxcvbn) (MIT, license included). It is a static site with no build step.
+
+## The bot
+
+`bot/worker.js` answers `/start` on Cloudflare Workers' free plan. It asks for a language, then sends a button that opens the app. It deletes any other text sent in the chat, in case it is a password. Set the `BOT_TOKEN` secret, deploy, then open `/setup` once.
