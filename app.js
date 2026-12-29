@@ -13,7 +13,7 @@ en: {title:'Password strength checker',label:'Type a password to test',show:'Sho
  leakBtn:'Check for leaks',checking:'Checking…',leaked:n=>`Found in known leaks ${n} times. Don’t use this password.`,
  clean:'Not found in known leaks. That alone doesn’t make it strong.',leakErr:'Couldn’t check. Look at your connection and try again.',
  genTitle:'Get a strong password',length:'Length:',copy:'Copy',copied:'Copied',copyErr:'Couldn’t copy. Select the text instead.',again:'New one',use:'Test it',
- tipsTitle:'Passwords with your words',tipsFound:w=>`Your words: ${w}`,tipsNote:'The random characters make these strong. Your own words add very little, so don’t remove the rest. Choose Strong for important accounts.',tipTime:t=>`Fast computer: ${t}`,personal:'It contains what looks like a name or word',f_mix:'Mix your own words with random characters, like the suggestions below.',
+ tipsTitle:'Easy to remember, with your words',tipsFound:w=>`Your words: ${w}`,tipsNote:'Picture the scene and it sticks. The words were picked at random, and that is what makes it strong, so don’t swap in your own. Choose Strong for important accounts.',scene:t=>`Picture it: ${t}`,newTips:'Other ideas',tipTime:t=>`Fast computer: ${t}`,personal:'It contains what looks like a name or word',f_mix:'Keep your own words, but add random ones, like the suggestions below.',
  common:'It contains a very common password',word:'It contains a common word',name:'It contains a name',local:'It contains a well-known local word',
  spatial:'It follows a keyboard pattern, like qwerty',repeat:'It repeats characters or groups',sequence:'It has a simple sequence, like abc or 123',
  date:'It contains a date or year',l33t:'Swaps like @ for a are easy to guess',reversed:'Writing a word backwards barely helps',short:'It is too short',
@@ -31,7 +31,7 @@ uz: {title:'Parol mustahkamligini tekshirish',label:'Tekshirish uchun parol yozi
  leakBtn:'Bazadan tekshirish',checking:'Tekshirilmoqda…',leaked:n=>`Sizib chiqqan bazalarda ${n} marta topildi. Bu parolni ishlatmang.`,
  clean:'Ma’lum bazalarda topilmadi. Lekin bu parol kuchli degani emas.',leakErr:'Tekshirib bo‘lmadi. Internetni tekshirib, qayta urinib ko‘ring.',
  genTitle:'Kuchli parol olish',length:'Uzunligi:',copy:'Nusxalash',copied:'Nusxalandi',copyErr:'Nusxalab bo‘lmadi. Matnni qo‘lda belgilang.',again:'Yangisi',use:'Tekshirish',
- tipsTitle:'Siz yozgan so‘zlar bilan parollar',tipsFound:w=>`Sizning so‘zlaringiz: ${w}`,tipsNote:'Bu parollarni tasodifiy belgilar kuchli qiladi. So‘zning o‘zi deyarli himoya bermaydi, shuning uchun qolgan belgilarni olib tashlamang. Muhim akkauntlar uchun “Kuchli” variantini tanlang.',tipTime:t=>`Tezkor kompyuter: ${t}`,personal:'Ism yoki so‘zga o‘xshash qism bor',f_mix:'O‘z so‘zlaringizni quyidagi tavsiyalardagidek tasodifiy belgilar bilan aralashtiring.',
+ tipsTitle:'So‘zlaringiz bilan esda qoladigan parollar',tipsFound:w=>`Sizning so‘zlaringiz: ${w}`,tipsNote:'Manzarani ko‘z oldingizga keltiring, shunda parol esda qoladi. So‘zlar tasodifiy tanlangan, parolni aynan shu kuchli qiladi, shuning uchun ularni almashtirmang. Muhim akkauntlar uchun “Kuchli” variantini tanlang.',scene:t=>`Tasavvur qiling: ${t}`,newTips:'Boshqa variantlar',tipTime:t=>`Tezkor kompyuter: ${t}`,personal:'Ism yoki so‘zga o‘xshash qism bor',f_mix:'O‘z so‘zlaringizni qoldiring, lekin quyidagi tavsiyalardagidek tasodifiy so‘zlar qo‘shing.',
  common:'Juda ko‘p ishlatiladigan parol bor',word:'Oddiy so‘z bor',name:'Ism bor',local:'Hammaga tanish mahalliy so‘z bor',
  spatial:'Klaviaturadagi ketma-ketlik bor, masalan qwerty',repeat:'Belgilar yoki guruhlar takrorlangan',sequence:'Oddiy ketma-ketlik bor, masalan abc yoki 123',
  date:'Sana yoki yil bor',l33t:'a o‘rniga @ kabi almashtirishlarni topish oson',reversed:'So‘zni teskari yozish deyarli yordam bermaydi',short:'Juda qisqa',
@@ -49,7 +49,7 @@ ru: {title:'Проверка надёжности пароля',label:'Введ�
  leakBtn:'Проверить утечки',checking:'Проверяем…',leaked:n=>`Найден в известных утечках. Количество: ${n}. Не используйте этот пароль.`,
  clean:'В известных утечках не найден. Но это ещё не значит, что он надёжный.',leakErr:'Не удалось проверить. Проверьте интернет и попробуйте снова.',
  genTitle:'Получить надёжный пароль',length:'Длина:',copy:'Копировать',copied:'Скопировано',copyErr:'Не удалось скопировать. Выделите текст вручную.',again:'Новый',use:'Проверить',
- tipsTitle:'Пароли с вашими словами',tipsFound:w=>`Ваши слова: ${w}`,tipsNote:'Надёжность дают случайные символы. Само слово почти не защищает, поэтому не убирайте остальное. Для важных аккаунтов выбирайте «Надёжный».',tipTime:t=>`Быстрый компьютер: ${t}`,personal:'Содержит что-то похожее на имя или слово',f_mix:'Смешайте свои слова со случайными символами, как в вариантах ниже.',
+ tipsTitle:'Легко запомнить: пароли с вашими словами',tipsFound:w=>`Ваши слова: ${w}`,tipsNote:'Представьте эту картину, и пароль запомнится. Слова выбраны случайно, именно это делает пароль надёжным, поэтому не меняйте их на свои. Для важных аккаунтов выбирайте «Надёжный».',scene:t=>`Представьте: ${t}`,newTips:'Другие варианты',tipTime:t=>`Быстрый компьютер: ${t}`,personal:'Содержит что-то похожее на имя или слово',f_mix:'Оставьте свои слова, но добавьте к ним случайные, как в вариантах ниже.',
  common:'Содержит очень распространённый пароль',word:'Содержит обычное слово',name:'Содержит имя',local:'Содержит известное местное слово',
  spatial:'Содержит ряд клавиш, например qwerty',repeat:'Повторяются символы или группы',sequence:'Содержит простую последовательность, например abc или 123',
  date:'Содержит дату или год',l33t:'Замены вроде @ вместо a легко угадать',reversed:'Слово задом наперёд почти не помогает',short:'Слишком короткий',
@@ -112,7 +112,33 @@ function guesses(r) {
   }
   return Math.max(g, 1);
 }
-const rate = pw => guesses(zxcvbn(pw, LOCAL));
+
+// --- Memorable passwords: a random scene around the person's own words ---
+const LATIN = {а:'a',б:'b',в:'v',г:'g',д:'d',е:'e',ё:'e',ж:'zh',з:'z',и:'i',й:'y',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'h',ц:'ts',ч:'ch',ш:'sh',щ:'sch',ъ:'',ы:'y',ь:'',э:'e',ю:'yu',я:'ya',ў:'o',қ:'q',ғ:'g',ҳ:'h'};
+const latin = t => [...t].map(c => { const x = LATIN[c.toLowerCase()]; return x === undefined ? c : c === c.toLowerCase() ? x : x.charAt(0).toUpperCase() + x.slice(1); }).join('').replace(/['‘’`]/g, '');
+const SIZE = {adj: 128, who: 128, verb: 64, what: 128}, NUMBERS = 58; // smallest list sizes, so never an overestimate
+const KNOWN = new Map();
+for (const l in WORDS) for (const k in WORDS[l]) for (const w of WORDS[l][k]) {
+  const key = latin(w) + (l === 'uz' && k === 'what' ? 'ni' : '');
+  KNOWN.set(key, Math.min(SIZE[k], KNOWN.get(key) || 1e9));
+}
+// Recognises our own pattern and rates it as if the attacker has these exact word lists.
+// The person's own words count for very little: 300 to 3,000 guesses in total.
+function scene(pw) {
+  const parts = pw.split('-'), own = [];
+  let hits = 0, g = 1;
+  const marks = parts.map(token => {
+    const size = KNOWN.get(token.toLowerCase());
+    if (size) { hits++; g *= size; return {token, own: false}; }
+    if (/^\d\d$/.test(token)) { g *= NUMBERS; return {token, own: false}; }
+    own.push(token); return {token, own: true};
+  });
+  if (hits < 3 || own.length > 3) return null;
+  if (own.length) g *= Math.min(3000, Math.max(300, own.reduce((x, t) => x * Math.max(1, zxcvbn(t, LOCAL).guesses), 1)));
+  return {g, marks};
+}
+const rate = pw => scene(pw)?.g ?? guesses(zxcvbn(pw, LOCAL));
+
 const level = g => [1e6, 1e10, 1e14, 1e18].filter(x => g >= x).length;
 const list = (el, keys) => el.replaceChildren(...keys.map(k => Object.assign(document.createElement('li'), {textContent: L()[k]})));
 
@@ -129,9 +155,11 @@ function render() {
     $('verdict').textContent = L().empty; $('headline').textContent = '';
     return;
   }
-  const r = zxcvbn(pw, LOCAL), g = guesses(r), score = level(g), why = new Set();
+  const plan = scene(pw), r = zxcvbn(pw, LOCAL), g = plan ? plan.g : guesses(r), score = level(g), why = new Set();
   const parts = r.sequence.flatMap(m => m.pattern === 'bruteforce' ? split(m.token) : [m]);
-  blocks.replaceChildren(...parts.flatMap(m => {
+  blocks.className = pw.length > 20 ? 'small' : '';
+  if (plan) blocks.replaceChildren(...plan.marks.flatMap((m, i) => [...(i ? '-' : '') + m.token].map(ch => block(shown ? ch : '•', m.own ? 'bad' : ''))));
+  else blocks.replaceChildren(...parts.flatMap(m => {
     const w = weakness(m); w.forEach(x => why.add(x));
     return m.token.split('').map(ch => block(shown ? ch : '•', w.length ? 'bad' : ''));
   }));
@@ -184,51 +212,46 @@ function keywords(pw) {
   return [...new Set(out)].filter(t => t.length <= 20).slice(0, 3);
 }
 const SETS = ['abcdefghjkmnpqrstuvwxyz', 'ABCDEFGHJKLMNPQRSTUVWXYZ', '23456789', '!@#$%&*-_=+?'];
-// Puts n random characters around and between the words.
-function weave(words, n) {
-  const slots = Array(words.length + 1).fill('');
-  for (let i = 0; i < n; i++) slots[(i + 1) % slots.length] += pick(SETS.join(''));
-  // Characters touching a word are digits or symbols, so the word stays readable.
-  const edge = w => pick(/\d/.test(w) ? SETS[3] : SETS[2] + SETS[3]);
-  for (let i = 0; i < slots.length; i++) {
-    let c = [...slots[i]];
-    if (c.length && i > 0) c[0] = edge(words[i - 1]);
-    if (c.length && i < words.length) c[c.length - 1] = edge((c.length === 1 && i > 0 && /\d/.test(words[i - 1])) ? '0' : words[i]);
-    slots[i] = c.join('');
-  }
-  return {pw: slots.map((x, i) => x + (words[i] || '')).join(''), slots};
+function pickFrom(list) { // unbiased random choice from a long list
+  const max = 65536 - 65536 % list.length, b = new Uint16Array(1);
+  do crypto.getRandomValues(b); while (b[0] >= max);
+  return list[b[0] % list.length];
+}
+// Two-digit numbers. Russian skips endings 1-4, which would change the grammar.
+const NUMS = Array.from({length: 90}, (_, i) => String(i + 10));
+const NUMS_RU = NUMS.filter(n => n < 20 || n % 10 === 0 || n % 10 > 4);
+// Fair: 47 purple tigers wash. Medium adds 35 bridges. Strong adds two more details.
+function imagine(want) {
+  const W = WORDS[lang], num = () => pickFrom(lang === 'ru' ? NUMS_RU : NUMS), used = new Set();
+  const word = k => { let w; do w = pickFrom(W[k]); while (used.has(w)); used.add(w); return w; };
+  const who = [num(), ...(want === 4 ? [word('adj')] : []), word('adj'), word('who')], verb = [word('verb')];
+  const what = want === 2 ? [] : [num(), ...(want === 4 ? [word('adj')] : []), word('what')];
+  if (lang === 'uz' && what.length) what[what.length - 1] += 'ni';
+  return lang === 'uz' ? [...who, ...what, ...verb] : [...who, ...verb, ...what];
 }
 function suggest(words) {
-  for (let k = words.length; k > 0; k--) {
-    const use = words.slice(0, k), list = [];
-    for (const [want, start] of [[2, 6], [3, 8], [4, 11]]) {
-      const tries = want === 4 ? [11, 12, 13, 14] : Array.from({length: start - 1}, (_, i) => start - i);
-      let hit;
-      for (const n of tries) {
-        for (let t = 0; t < 15 && !hit; t++) {
-          const {pw, slots} = weave(use, n);
-          if (slots.some(x => /\p{L}{3}/u.test(x)) || n > 4 && (!/\d/.test(slots.join('')) || !/[^\p{L}\d]/u.test(slots.join('')))) continue;
-          const g = rate(pw);
-          if (level(g) === want) hit = {pw, want, g};
-        }
-        if (hit) break;
-      }
-      if (hit) list.push(hit);
+  // Words go first and dates last, in Latin letters so every site accepts them.
+  const own = words.map(w => latin(w).replace(/[-\/]/g, '.')), dates = own.filter(w => /^\d/.test(w)), names = own.filter(w => !/^\d/.test(w));
+  return {words, list: [2, 3, 4].map(want => {
+    const parts = imagine(want), all = [...names, ...parts.map(latin), ...dates];
+    if (!/\p{Lu}/u.test(all.join(''))) { // many sites ask for a capital letter
+      const i = all.findIndex(w => /^\p{L}/u.test(w)); all[i] = all[i].charAt(0).toUpperCase() + all[i].slice(1);
     }
-    if (list.length === 3) return {words: use, list};
-  }
-  return null;
+    const pw = all.join('-');
+    return {pw, want, g: rate(pw), scene: parts.join(' ')};
+  })};
 }
 function renderTips() {
   $('tipsBox').hidden = !tips;
   if (!tips) return;
   $('tipsFound').textContent = L().tipsFound(tips.words.join(', '));
-  $('tips').replaceChildren(...tips.list.map(({pw, want, g}) => {
+  $('tips').replaceChildren(...tips.list.map(({pw, want, g, scene}) => {
     const li = document.createElement('li'), el = (tag, text, cls) => { const e = document.createElement(tag); e.textContent = text; if (cls) e.className = cls; li.append(e); return e; };
     li.dataset.level = want;
     el('b', L().levels[want]);
     el('small', L().tipTime(time(g / 1e10)));
-    el('code', pw);
+    el('code', '').append(...pw.split(/(?<=-)/).flatMap(x => [x, document.createElement('wbr')])); // may wrap after a hyphen
+    el('p', L().scene(scene));
     const copy = el('button', L().copy, 'main'); copy.addEventListener('click', () => copyText(copy, pw));
     el('button', L().use).addEventListener('click', () => test(pw));
     return li;
@@ -241,7 +264,7 @@ function planTips() {
   if (pw) tipTimer = setTimeout(() => {
     if (level(rate(pw)) === 4) return;
     const words = keywords(pw);
-    if (words.length && (tips = suggest(words))) render();
+    if (words.length) { tips = suggest(words); render(); }
   }, 450);
 }
 
@@ -274,7 +297,9 @@ function generate() {
 }
 
 function setLang(l) {
-  lang = l; document.documentElement.lang = l; document.title = L().title;
+  const changed = lang && lang !== l;
+  lang = l; if (changed && tips) tips = suggest(tips.words);
+  document.documentElement.lang = l; document.title = L().title;
   try { localStorage.setItem('lang', l); } catch {}
   document.querySelectorAll('[data-t]').forEach(e => { e.textContent = L()[e.dataset.t]; });
   document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
@@ -298,6 +323,7 @@ $('pw').addEventListener('input', () => { planTips(); changed(); });
 $('eye').addEventListener('click', () => { shown = !shown; render(); });
 $('leak').addEventListener('click', leak);
 $('len').addEventListener('input', generate);
+$('moreTips').addEventListener('click', () => { tips = suggest(tips.words); render(); });
 $('again').addEventListener('click', generate);
 $('use').addEventListener('click', () => { tips = null; test($('gen').textContent); });
 $('copy').addEventListener('click', () => copyText($('copy'), $('gen').textContent));
@@ -313,7 +339,7 @@ tg?.ready?.(); tg?.expand?.();
 
 // Telegram keeps old copies of pages. If a newer version is out, load it once.
 // To release an update, raise VERSION here, in version.txt and in index.html.
-const VERSION = '4';
+const VERSION = '5';
 fetch('version.txt', {cache: 'no-store'}).then(r => r.ok ? r.text() : VERSION).then(t => {
   const v = t.trim(), url = new URL(location.href);
   if (!/^\d+$/.test(v) || +v <= +VERSION || url.searchParams.get('v') === v || $('pw').value) return;

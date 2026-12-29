@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <title>Password strength checker</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <main>
@@ -20,7 +20,7 @@
 
 <label for="pw" data-t="label"></label>
 <div class="field">
-  <input id="pw" type="password" maxlength="100" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+  <input id="pw" type="password" maxlength="128" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
   <button id="eye" aria-pressed="false"></button>
 </div>
 <p class="note" data-t="private"></p>
@@ -42,7 +42,7 @@
     <button id="leak" class="main" data-t="leakBtn"></button>
     <p id="leakOut" aria-live="polite"></p>
   </section>
-  <section id="tipsBox" hidden><h2 data-t="tipsTitle"></h2><p id="tipsFound"></p><ol id="tips"></ol><p class="note" data-t="tipsNote"></p></section>
+  <section id="tipsBox" hidden><h2 data-t="tipsTitle"></h2><p id="tipsFound"></p><ol id="tips"></ol><button id="moreTips" data-t="newTips"></button><p class="note" data-t="tipsNote"></p></section>
 </div>
 
 <section class="gen">
@@ -55,6 +55,7 @@
 </main>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="zxcvbn.js"></script>
-<script src="app.js?v=4"></script>
+<script src="words.js?v=5"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>
