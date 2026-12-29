@@ -310,3 +310,13 @@ const guess = (tg?.initDataUnsafe?.user?.language_code || navigator.language || 
 generate();
 setLang(T[saved] ? saved : T[guess] ? guess : 'en');
 tg?.ready?.(); tg?.expand?.();
+
+// Telegram keeps old copies of pages. If a newer version is out, load it once.
+// To release an update, raise VERSION here, in version.txt and in index.html.
+const VERSION = '4';
+fetch('version.txt', {cache: 'no-store'}).then(r => r.ok ? r.text() : VERSION).then(t => {
+  const v = t.trim(), url = new URL(location.href);
+  if (!/^\d+$/.test(v) || +v <= +VERSION || url.searchParams.get('v') === v || $('pw').value) return;
+  url.searchParams.set('v', v);
+  location.replace(url);
+}).catch(() => {});
