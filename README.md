@@ -1,0 +1,9 @@
+# Password strength checker
+
+A Telegram Mini App in English, Uzbek and Russian. It scores a password, explains its weak spots and generates strong ones.
+
+- The check runs on the user's device. Passwords are never sent or saved.
+- The optional leak check sends only the first 5 characters of the password's SHA-1 hash to [Have I Been Pwned](https://haveibeenpwned.com/Passwords).
+- The page's security policy blocks scripts from making requests to any other address.
+
+Strength estimates come from [zxcvbn](https://github.com/dropbox/zxcvbn) (MIT, license included). It is a static site with no build step.

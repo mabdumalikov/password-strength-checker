@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://telegram.org; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://api.pwnedpasswords.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Password strength checker</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header>
+  <h1 data-t="title"></h1>
+  <div class="langs" role="group" aria-label="Language">
+    <button data-lang="en" lang="en" aria-label="English">EN</button><button data-lang="uz" lang="uz" aria-label="O‘zbekcha">UZ</button><button data-lang="ru" lang="ru" aria-label="Русский">RU</button>
+  </div>
+</header>
+
+<label for="pw" data-t="label"></label>
+<div class="field">
+  <input id="pw" type="password" maxlength="100" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+  <button id="eye" aria-pressed="false"></button>
+</div>
+<p class="note" data-t="private"></p>
+
+<section id="result" data-score="none">
+  <div id="blocks" aria-hidden="true"></div>
+  <p class="key" id="key" hidden><span class="k bad"></span><span data-t="keyBad"></span><span class="k ok"></span><span data-t="keyOk"></span></p>
+  <p id="verdict" aria-live="polite"></p>
+  <p id="headline"></p>
+</section>
+
+<div id="details" hidden>
+  <section id="whyBox"><h2 data-t="why"></h2><ul id="why"></ul></section>
+  <section id="fixBox"><h2 id="fixTitle"></h2><ul id="fix"></ul></section>
+  <section><h2 data-t="times"></h2><dl id="times"></dl></section>
+  <section>
+    <h2 data-t="leakTitle"></h2>
+    <p data-t="leakInfo"></p>
+    <button id="leak" class="main" data-t="leakBtn"></button>
+    <p id="leakOut" aria-live="polite"></p>
+  </section>
+</div>
+
+<section class="gen">
+  <h2 data-t="genTitle"></h2>
+  <output id="gen"></output>
+  <label for="len"><span data-t="length"></span> <b id="lenN">16</b></label>
+  <input id="len" type="range" min="12" max="32" value="16">
+  <div class="row"><button id="copy" class="main" data-t="copy"></button><button id="again" data-t="again"></button><button id="use" data-t="use"></button></div>
+</section>
+</main>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="zxcvbn.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
