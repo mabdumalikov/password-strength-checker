@@ -3,6 +3,7 @@
 // Needs one secret: BOT_TOKEN. After deploying, open /setup once to connect the bot.
 // Nothing people write is stored or logged. For user counts it keeps a scrambled ID,
 // the language, and the first and last day of use: no names, usernames or messages.
+// When someone new joins, the owner gets a Telegram message with their name and username.
 // Fingerprint of a one-time code. Whoever opens t.me/<bot>?start=<code> first becomes the owner.
 const CLAIM = '3563ad5e93569d1f0f252e58b81f94f30872fe9ae1a0dcda2ae490d29a477838';
 const APP = 'https://mabdumalikov.github.io/password-strength-checker/';
@@ -34,16 +35,29 @@ const secret = env => sha(`webhook:${env.BOT_TOKEN}`); // proves that a request 
 const scramble = (env, id) => sha(`user:${env.BOT_TOKEN}:${id}`);
 
 const day = (ago = 0) => new Date(Date.now() + 5 * 36e5 - ago * 864e5).toISOString().slice(0, 10); // Tashkent date
-async function count(env, id, lang) {
+async function count(env, id, lang, from) {
   try {
-    await env.DB.prepare('INSERT INTO users (id, lang, first, last) VALUES (?1, ?2, ?3, ?3) ON CONFLICT (id) DO UPDATE SET last = ?3, lang = COALESCE(?2, lang)')
-      .bind(await scramble(env, id), lang, day()).run();
+    const me = await scramble(env, id);
+    const added = await env.DB.prepare('INSERT OR IGNORE INTO users (id, lang, first, last) VALUES (?1, ?2, ?3, ?3)').bind(me, lang, day()).run();
+    if (added.meta.changes) return await tellOwner(env, from);
+    await env.DB.prepare('UPDATE users SET last = ?3, lang = COALESCE(?2, lang) WHERE id = ?1').bind(me, lang, day()).run();
   } catch {} // counting must never stop the bot from replying
+}
+async function tellOwner(env, from) {
+  const owner = await env.DB.prepare("SELECT v FROM settings WHERE k = 'owner_chat'").first();
+  if (!owner || !from) return;
+  const {total} = await env.DB.prepare('SELECT COUNT(*) total FROM users').first();
+  const name = [from.first_name, from.last_name].filter(Boolean).join(' ') || 'No name', start = '🆕 New user: ';
+  const text = `${start}${name}\n${from.username ? `@${from.username}` : 'No username'}\n👥 Total users: ${total}`;
+  // Makes the name open the person's profile, which helps when they have no username.
+  return api(env, 'sendMessage', {chat_id: owner.v, text, entities: [{type: 'text_mention', offset: start.length, length: name.length, user: from}]});
 }
 async function isOwner(env, id, code) {
   const me = await scramble(env, id);
   if (code && await sha(code) === CLAIM) await env.DB.prepare("INSERT OR IGNORE INTO settings (k, v) VALUES ('owner', ?1)").bind(me).run();
-  return (await env.DB.prepare("SELECT v FROM settings WHERE k = 'owner'").first())?.v === me;
+  const yes = (await env.DB.prepare("SELECT v FROM settings WHERE k = 'owner'").first())?.v === me;
+  if (yes) await env.DB.prepare("INSERT OR REPLACE INTO settings (k, v) VALUES ('owner_chat', ?1)").bind(String(id)).run(); // where new user alerts go
+  return yes;
 }
 async function stats(env) {
   const q = await env.DB.prepare('SELECT COUNT(*) total, SUM(first = ?1) fresh, SUM(first >= ?2) week, SUM(last = ?1) active, SUM(last >= ?2) activeWeek, SUM(lang = \'uz\') uz, SUM(lang = \'ru\') ru, SUM(lang = \'en\') en FROM users')
@@ -63,21 +77,21 @@ async function onMessage(env, m) {
   const chat_id = m.chat.id, [, command, claim] = (m.text || '').match(/^\/(start|language|stats)\b ?(\w*)/) || [];
   if ((command === 'stats' || claim) && await isOwner(env, chat_id, claim).catch(() => false)) return api(env, 'sendMessage', {chat_id, text: await stats(env)});
   const lang = command === 'language' ? null : await savedLang(env, chat_id);
-  await count(env, chat_id, lang);
+  const counted = count(env, chat_id, lang, m.from);
   if (command === 'start' || command === 'language') {
-    return api(env, 'sendMessage', lang ? {chat_id, text: T[lang].hello, reply_markup: openKeys(lang)} : {chat_id, text: CHOOSE, reply_markup: chooseKeys});
+    return Promise.all([counted, api(env, 'sendMessage', lang ? {chat_id, text: T[lang].hello, reply_markup: openKeys(lang)} : {chat_id, text: CHOOSE, reply_markup: chooseKeys})]);
   }
-  if (!m.text) return;
+  if (!m.text) return counted;
   const code = lang || (T[m.from?.language_code] ? m.from.language_code : 'en');
   await api(env, 'deleteMessage', {chat_id, message_id: m.message_id});
-  return api(env, 'sendMessage', {chat_id, text: T[code].warn, reply_markup: openKeys(code)});
+  return Promise.all([counted, api(env, 'sendMessage', {chat_id, text: T[code].warn, reply_markup: openKeys(code)})]);
 }
 
 async function onButton(env, q) {
   const chat_id = q.message?.chat.id, message_id = q.message?.message_id, code = q.data?.match(/^lang:(en|uz|ru)$/)?.[1];
   const jobs = [api(env, 'answerCallbackQuery', {callback_query_id: q.id})];
   if (chat_id && code) {
-    jobs.push(count(env, chat_id, code));
+    jobs.push(count(env, chat_id, code, q.from));
     jobs.push(api(env, 'editMessageText', {chat_id, message_id, text: T[code].hello, reply_markup: openKeys(code)}));
     jobs.push(api(env, 'setChatMenuButton', {chat_id, menu_button: {type: 'web_app', text: T[code].open, web_app: link(code)}}));
   } else if (chat_id && q.data === 'choose') {

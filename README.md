@@ -34,7 +34,7 @@ People choose passwords they can remember: a name, a city, a birth year. I wante
 | A leak check could reveal the password | Only the first 5 characters of its SHA-1 hash are sent. The matching is done on the device ([k-anonymity](https://en.wikipedia.org/wiki/K-anonymity)). |
 | People might send a password in the chat | The bot deletes the message and points to the app. It doesn't store or log the text. |
 | Someone could send fake updates to the bot | Every webhook request must carry a secret token that only Telegram and the bot know. |
-| User statistics could identify people | The bot keeps a hashed ID, the language, and the first and last day of use. No names, usernames or messages. |
+| User statistics could identify people | The bot keeps a hashed ID, the language, and the first and last day of use. No names, usernames or messages are stored. The owner gets a Telegram message with the name and username of each new user. |
 | Ratings could give false confidence | A dropped letter or an added symbol earns little credit. Suggested passwords are rated as if the attacker knows how they are made. |
 
 ### Limits

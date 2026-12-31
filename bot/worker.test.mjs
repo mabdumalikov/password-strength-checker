@@ -11,7 +11,7 @@ let calls, menus, db, env, secret;
 beforeEach(async () => {
   calls = []; menus = {}; db = new DatabaseSync(':memory:');
   const statement = (sql, args = []) => ({
-    bind: (...a) => statement(sql, a), run: async () => db.prepare(sql).run(...args), first: async () => db.prepare(sql).get(...args)
+    bind: (...a) => statement(sql, a), run: async () => ({meta: {changes: db.prepare(sql).run(...args).changes}}), first: async () => db.prepare(sql).get(...args)
   });
   env = {BOT_TOKEN: '1:test', DB: {prepare: sql => statement(sql), batch: async list => { for (const s of list) await s.run(); }}};
   globalThis.fetch = async (url, {body}) => { // stands in for Telegram
@@ -69,4 +69,24 @@ test('still replies when the database is down', async () => {
   env.DB = undefined;
   await send(message(1, '/start'));
   assert.ok(sent());
+});
+test('tells only the owner about each new user, once', async () => {
+  const alerts = () => calls.filter(c => /New user/.test(c.text));
+  await send(message(1, '/start'));
+  assert.equal(alerts().length, 0); // no owner yet
+  await send(message(50, '/start'));
+  const last = db.prepare('SELECT id FROM users ORDER BY rowid DESC').get().id;
+  db.prepare("INSERT INTO settings (k, v) VALUES ('owner', ?)").run(last);
+  await send(message(50, '/stats'));
+  assert.match(sent().text, /Total users/);
+  await send(message(3, '/start'));
+  assert.equal(alerts().length, 1);
+  const [a] = alerts();
+  assert.equal(a.chat_id, '50');
+  assert.match(a.text, /Name\n@someone\n👥 Total users: 3/);
+  assert.equal(a.text.substr(a.entities[0].offset, a.entities[0].length), 'Name');
+  await send(pick(3, 'uz'));
+  await send(message(3, '/start'));
+  assert.equal(alerts().length, 0);
+  assert.doesNotMatch(JSON.stringify(db.prepare('SELECT * FROM users').all()), /someone|Name/);
 });
