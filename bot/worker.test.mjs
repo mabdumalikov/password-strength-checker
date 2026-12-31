@@ -90,3 +90,11 @@ test('tells only the owner about each new user, once', async () => {
   assert.equal(alerts().length, 0);
   assert.doesNotMatch(JSON.stringify(db.prepare('SELECT * FROM users').all()), /someone|Name/);
 });
+test('sets a different description and profile text in each language', () => {
+  for (const language_code of ['', 'uz', 'ru']) {
+    const text = method => calls.find(c => c.method === method && c.language_code === language_code);
+    const {description} = text('setMyDescription'), {short_description} = text('setMyShortDescription');
+    assert.ok(description && short_description && description !== short_description);
+    assert.ok(description.length <= 512 && short_description.length <= 120); // Telegram's limits
+  }
+});

@@ -17,6 +17,12 @@ const T = {
   ru: {hello: '🔐 Проверьте, насколько надёжен ваш пароль.\n\nЭто безопасно: пароль не покидает ваш телефон.', open: 'Проверить пароль', change: '🌐 Сменить язык',
     warn: '⚠️ Не отправляйте пароли сюда. Я удалил ваше сообщение. Нажмите кнопку ниже:', about: '🔐 Проверьте, насколько надёжен ваш пароль. Бесплатно и безопасно.', start: 'Проверить пароль', lang: 'Сменить язык'}
 };
+// The "What can this bot do?" box, shown before someone presses Start. The profile page shows T[lang].about.
+const INTRO = {
+  en: '🔐 Is your password easy to guess? Find out in seconds and get stronger ideas you can remember. Free, in 3 languages.',
+  uz: '🔐 Parolingizni topish osonmi? Bir necha soniyada bilib oling va eslab qolish oson, kuchliroq variantlarni oling. Bepul, 3 tilda.',
+  ru: '🔐 Легко ли угадать ваш пароль? Узнайте за несколько секунд и получите более надёжные варианты, которые легко запомнить. Бесплатно, на 3 языках.'
+};
 
 const link = lang => ({url: `${APP}?lang=${lang}`});
 const openKeys = lang => ({inline_keyboard: [[{text: `🔐 ${T[lang].open}`, web_app: link(lang)}], [{text: T[lang].change, callback_data: 'choose'}]]});
@@ -109,7 +115,7 @@ async function setup(env, origin) {
   // Each person sees the description in their own Telegram language; English is the default.
   for (const [code, t] of Object.entries(T)) {
     const language_code = code === 'en' ? '' : code;
-    done.push(await api(env, 'setMyDescription', {description: t.about, language_code}));
+    done.push(await api(env, 'setMyDescription', {description: INTRO[code], language_code}));
     done.push(await api(env, 'setMyShortDescription', {short_description: t.about, language_code}));
     done.push(await api(env, 'setMyCommands', {commands: [{command: 'start', description: t.start}, {command: 'language', description: t.lang}], language_code}));
   }
